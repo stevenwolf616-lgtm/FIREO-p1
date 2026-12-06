@@ -32,4 +32,5 @@ jobs:
         with:
           name: FIREO-debug-apk
           path: bin/*.apk
+
           
