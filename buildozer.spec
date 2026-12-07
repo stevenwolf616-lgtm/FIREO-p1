@@ -36,6 +36,9 @@ android.api = 33
 # Minimum API your APK / AAB will support.
 android.minapi = 21
 
+# Android build-tools version to use
+android.build_tools_version = 33.0.2
+
 # Android NDK version to use
 android.ndk = 25b
 
