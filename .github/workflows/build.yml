@@ -25,7 +25,15 @@ jobs:
           pip install --upgrade pip cython==0.29.36 buildozer setuptools wheel
 
       - name: Build Android APK
-        run: buildozer -v android debug
+        run: |
+          yes | buildozer -v android debug || true
+          SDKMANAGER=$(find /home/runner/.buildozer -name sdkmanager | head -n 1)
+          SDKROOT=/home/runner/.buildozer/android/platform/android-sdk
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --sdk_root="$SDKROOT" "platforms;android-33" "build-tools;33.0.2"
+            yes | "$SDKMANAGER" --sdk_root="$SDKROOT" --licenses
+          fi
+          yes | buildozer -v android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
